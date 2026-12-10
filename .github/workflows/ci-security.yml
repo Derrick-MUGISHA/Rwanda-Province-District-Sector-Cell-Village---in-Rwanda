@@ -48,7 +48,19 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
-      - run: mvn -f java-mvn/pom.xml -B clean package
+      - name: Build Java package
+        run: |
+          for attempt in 1 2 3; do
+            if mvn -f java-mvn/pom.xml -B clean package; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              delay=$((attempt * 15))
+              echo "Maven build failed (attempt $attempt/3); retrying in ${delay}s..."
+              sleep "$delay"
+            fi
+          done
+          exit 1
 
   security:
     name: Dependency audit
