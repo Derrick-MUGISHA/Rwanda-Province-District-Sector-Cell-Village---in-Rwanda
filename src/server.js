@@ -1,10 +1,10 @@
 let cors, express, helmet, rateLimit;
 try {
-  require("dotenv").config();
+  require("dotenv").config({ quiet: true });
   cors = require("cors");
   express = require("express");
   helmet = require("helmet");
-  rateLimit = require("express-rate-limit");
+  rateLimit = require("express-rate-limit").rateLimit;
 } catch (error) {
   console.error(
     "The API server requires dev dependencies. Run `npm install` inside the repository.\n" +
