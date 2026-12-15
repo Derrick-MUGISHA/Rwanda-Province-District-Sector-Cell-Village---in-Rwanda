@@ -32,6 +32,8 @@ provinces = get_provinces()
 districts = get_districts_by_province_id("province-umujyi-wa-kigali")
 ```
 
+The optional FastAPI and Django integrations require Python 3.10 or newer. The core package supports Python 3.9 and newer.
+
 ## FastAPI integration
 
 ```bash
