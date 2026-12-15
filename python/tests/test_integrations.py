@@ -71,6 +71,8 @@ class DjangoIntegrationTests(unittest.TestCase):
             django.setup()
         from django.test import Client
 
+import utils.transport
+import utils.session
         cls.client = Client()
 
     def test_meta(self):
