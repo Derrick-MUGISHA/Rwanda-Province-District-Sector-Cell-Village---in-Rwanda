@@ -2,7 +2,6 @@ node_modules/
 *.tgz
 java-mvn/target/
 .m2repo/
-.env
 .venv/
 python/dist/
 python/build/
@@ -11,3 +10,4 @@ exports/
 __pycache__/
 dart/.dart_tool/
 dart/build/
+config.bat
